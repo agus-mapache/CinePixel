@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cuenta Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+     <!--menu de barra arriba-->
+   <nav class="navbar navbar-expand-sm bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white" href="#">CinePixel</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link text-white" href="{{ url_for('index') }}">Inicio</a>
+        <a class="nav-link text-white" href="{{ url_for('cartelera') }}">Cartelera</a>
+      </div>
+      <div>
+        <a href="{{ url_for('logout') }}" class="btn btn-light btn-sm">
+          Cerrar sesión
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>>
+
+<div class="card p-4 mb-4">
+<h4 class="text-primary">Agregar nueva película</h4>
+
+<form method="POST" action="/agregar_pelicula" id="form_pelicula" enctype="multipart/form-data">
+
+<div class="mb-3">
+<label>Título</label>
+<input type="text" name="titulo" id="titulo" class="form-control">
+<div class="invalid-feedback">Debe ingresar un título</div>
+</div>
+
+<div class="mb-3">
+<label>Descripción</label>
+<textarea name="descripcion" id="descripcion" class="form-control"></textarea>
+<div class="invalid-feedback">Debe ingresar una descripción</div>
+</div>
+
+<div class="mb-3">
+<label>Poster (imagen)</label>
+<input type="file" name="poster" id="poster" class="form-control">
+<div class="invalid-feedback">Debe subir una imagen</div>
+</div>
+
+<div class="mb-3">
+<label>Formato</label>
+<select name="formato" id="formato" class="form-select">
+<option value="">Seleccione...</option>
+<option>2D</option>
+<option>3D</option>
+<option>2D y 3D</option>
+</select>
+<div class="invalid-feedback">Debe seleccionar un formato</div>
+</div>
+
+<div class="mb-3">
+<label>Idioma</label>
+<select name="idioma" id="idioma" class="form-select">
+<option value="">Seleccione...</option>
+<option>Subtitulada</option>
+<option>Doblada</option>
+</select>
+<div class="invalid-feedback">Debe seleccionar un idioma</div>
+</div>
+
+<div class="mb-3">
+<label>Género</label>
+<input type="text" name="genero" id="genero" class="form-control">
+<div class="invalid-feedback">Debe ingresar un género</div>
+</div>
+
+<div class="mb-3">
+<label>Duración (minutos)</label>
+<input type="number" name="duracion" id="duracion" class="form-control">
+<div class="invalid-feedback">Debe ingresar la duración</div>
+</div>
+
+<button class="btn btn-primary">Subir película</button>
+
+</form>
+</div>
+
+<div class="card p-4 mb-4">
+<h4 class="text-primary">Agregar funciones</h4>
+
+<form method="POST" id="form_funcion">
+
+<div class="mb-3">
+<label>Película</label>
+<select name="pelicula_id" id="pelicula_id" class="form-select">
+<option value="">Seleccione...</option>
+{% for pelicula in peliculas %}
+<option value="{{ pelicula.id }}">
+{{ pelicula.titulo }}
+</option>
+{% endfor %}
+</select>
+<div class="invalid-feedback">Debe seleccionar una película</div>
+</div>
+
+<div class="mb-3">
+<label>Fecha</label>
+<input type="date" name="fecha" id="fecha" class="form-control">
+<div class="invalid-feedback">Debe seleccionar una fecha</div>
+</div>
+
+<div class="mb-3">
+<label>Horario</label>
+<input type="time" name="horario" id="horario" class="form-control">
+<div class="invalid-feedback">Debe seleccionar un horario</div>
+</div>
+
+<button class="btn btn-primary">
+Agregar función
+</button>
+
+</form>
+
+</div>
+<div class="card p-4">
+
+<h4 class="text-primary">Películas en cartelera</h4>
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Título</th>
+<th>Formato</th>
+<th>Idioma</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for pelicula in peliculas %}
+
+<tr>
+
+<td>{{ pelicula.titulo }}</td>
+<td>{{ pelicula.formato }}</td>
+<td>{{ pelicula.idioma }}</td>
+
+<td>
+
+<button 
+    class="btn btn-warning btn-sm"
+    data-bs-toggle="modal"
+    data-bs-target="#modal_editar_pelicula"
+    onclick="cargarModal(
+        '{{ pelicula.id }}',
+        '{{ pelicula.titulo|escape }}',
+        '{{ pelicula.descripcion|escape }}',
+        '{{ pelicula.genero }}',
+        '{{ pelicula.duracion }}',
+        '{{ pelicula.formato }}',
+        '{{ pelicula.idioma }}'
+    )">
+    Editar
+</button>
+
+<a href="/eliminar_pelicula/{{ pelicula.id }}" class="btn btn-danger btn-sm">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  
+<script>
+    function cargarModal(id, titulo, descripcion, genero, duracion, formato, idioma){
+
+        document.getElementById("editar_id").value = id;
+        document.getElementById("editar_titulo").value = titulo;
+        document.getElementById("editar_descripcion").value = descripcion;
+        document.getElementById("editar_genero").value = genero;
+        document.getElementById("editar_duracion").value = duracion;
+        document.getElementById("editar_formato").value = formato;
+        document.getElementById("editar_idioma").value = idioma;
+
+    }
+</script>
+
+<script>
+// VALIDAR PELICULA
+document.getElementById("form_pelicula").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let inputs = this.querySelectorAll("input, textarea, select");
+    let error = false;
+
+    inputs.forEach(input => {
+        input.classList.remove("is-invalid");
+
+        if(input.value.trim() === ""){
+            input.classList.add("is-invalid");
+            error = true;
+        }
+    });
+
+    if(error) return;
+
+    this.submit(); // si todo está bien, envía normal
+});
+
+// VALIDAR FUNCION
+document.getElementById("form_funcion").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let pelicula = document.getElementById("pelicula_id");
+    let fecha = document.getElementById("fecha");
+    let horario = document.getElementById("horario");
+
+    let campos = [pelicula, fecha, horario];
+    let error = false;
+
+    campos.forEach(campo => {
+        campo.classList.remove("is-invalid");
+
+        if(campo.value.trim() === ""){
+            campo.classList.add("is-invalid");
+            error = true;
+        }
+    });
+
+    if(error) return;
+
+    let formData = new FormData(this);
+
+    fetch("/agregar_funcion", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            this.reset();
+        } else {
+            alert(data.error);
+        }
+    });
+});
+</script>
+
+  {% include "partials/modal_editar_pelicula.html" %}
+  </body>
+</html>

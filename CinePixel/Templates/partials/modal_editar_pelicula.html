@@ -1,0 +1,103 @@
+<!-- Modal Editar Película -->
+<div class="modal fade" id="modal_editar_pelicula" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title">Editar Película</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <form method="POST" action="/editar_pelicula" enctype="multipart/form-data">
+        
+        <div class="modal-body">
+
+          <!-- ID oculto -->
+          <input type="hidden" name="pelicula_id" id="editar_id">
+
+          <div class="row">
+
+            <!-- Título -->
+            <div class="col-md-6 mb-3">
+              <label>Título</label>
+              <input type="text" name="titulo" id="editar_titulo" class="form-control">
+            </div>
+
+            <!-- Género -->
+            <div class="col-md-6 mb-3">
+              <label>Género</label>
+              <input type="text" name="genero" id="editar_genero" class="form-control">
+            </div>
+
+            <!-- Duración -->
+            <div class="col-md-4 mb-3">
+              <label>Duración (min)</label>
+              <input type="number" name="duracion" id="editar_duracion" class="form-control">
+            </div>
+
+            <!-- Formato -->
+            <div class="col-md-4 mb-3">
+              <label>Formato</label>
+              <select name="formato" id="editar_formato" class="form-select">
+                <option>2D</option>
+                <option>3D</option>
+                <option>2D y 3D</option>
+              </select>
+            </div>
+
+            <!-- Idioma -->
+            <div class="col-md-4 mb-3">
+              <label>Idioma</label>
+              <select name="idioma" id="editar_idioma" class="form-select">
+                <option>Subtitulada</option>
+                <option>Doblada</option>
+              </select>
+            </div>
+
+            <!-- Poster -->
+            <div class="col-md-12 mb-3">
+              <label>Poster</label>
+              <input type="file" name="poster" class="form-control">
+            </div>
+
+            <!-- Descripción -->
+            <div class="col-md-12 mb-3">
+              <label>Descripción</label>
+              <textarea name="descripcion" id="editar_descripcion" class="form-control"></textarea>
+            </div>
+
+          </div>
+
+          <hr>
+
+          <!-- FUNCIONES -->
+          <h5 class="text-primary">Funciones</h5>
+
+          <div class="row">
+            <div class="col-md-6">
+              <label>Fecha</label>
+              <input type="date" name="fecha" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label>Horario</label>
+              <input type="time" name="horario" class="form-control">
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-warning">
+            Guardar cambios
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

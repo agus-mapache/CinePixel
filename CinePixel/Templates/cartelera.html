@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cartelera PixelCine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <!--menu de barra arriba-->
+    <nav class="navbar navbar-expand-sm bg-primary ">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">CinePixel</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link active" aria-current="page" href="{{ url_for('index') }}">Inicio</a>
+        <a class="nav-link" href="{{ url_for('crearcuenta') }}">Crear Cuneta</a>
+        <a class="nav-link" href="{{ url_for('login') }}">Ingresar</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+
+<h3 class="mb-4">PELÍCULAS EN CARTEL</h3>
+
+  {% for pelicula in peliculas %}
+
+<div class="card mb-3 p-3">
+  <div class="row g-3 align-items-center">
+
+    <!-- Imagen -->
+    <div class="col-md-2">
+      <img src="{{ url_for('static', filename='img/' + pelicula.poster) }}" class="img-fluid rounded">
+    </div>
+
+    <!-- Información -->
+    <div class="col-md-7">
+      <h5 class="fw-bold">{{ pelicula.titulo }}</h5>
+
+      <p>
+        {{ pelicula.descripcion }}
+      </p>
+
+      <p class="mb-1">
+        <strong>GÉNERO:</strong> {{ pelicula.genero }}
+      </p>
+
+      <p>
+        <strong>DURACIÓN:</strong> {{ pelicula.duracion }} MIN
+      </p>
+    </div>
+
+    <!-- Botón -->
+    <div class="col-md-3 text-center">
+      <a href="{{ url_for('ficha', id=pelicula.id) }}" class="btn btn-secondary">
+        Ver ficha completa
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endfor %}
+
+</div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
